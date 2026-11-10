@@ -51,7 +51,7 @@ birds = {
     'swift': {
         'file': 'swift.txt',
         'questions': [
-            {'q': 'Why do swifts rarely landing?', 'a': ['spend nearly entire life in the air', 'spend life in air','they spend 10 months in the air','they live in the air']},
+            {'q': 'Why do swifts rarely land?', 'a': ['spend nearly entire life in the air', 'spend life in air','they spend 10 months in the air','they live in the air']},
             {'q': 'What do swifts eat?', 'a': ['insects caught in the air', 'insects']},
             {'q': 'What is the swift\'s name derived from?', 'a': ['Greek apous, meaning "footless"','apous','footless']}
         ]
@@ -203,7 +203,7 @@ birds = {
         'questions': [
             {'q': 'What is the scientific class for birds?', 'a': ['aves']},
             {'q': 'What are the key characteristics that define birds?', 'a': ['feathers', 'beaked jaws', 'hard-shelled eggs', 'warm-blooded', 'lightweight skeletons', 'wings', 'hollow bones']},
-            {'q': 'How many bird species are estimated to exist worldwide?', 'a': ['around 10,000', '10,000', 'roughly 10,000' 'approximately 10,000', 'about 10,000', 'some 10,000', 'nearly 10,000', 'close to 10,000', '10k', 'ten thousand']}
+            {'q': 'How many bird species are estimated to exist worldwide?', 'a': ['around 10,000', '10,000', 'roughly 10,000', 'approximately 10,000', 'about 10,000', 'some 10,000', 'nearly 10,000', 'close to 10,000', '10k', 'ten thousand']}
         ]
     }
 }
@@ -220,65 +220,81 @@ birds = {
 #     - Ask if user wants to continue
 #   - If invalid, show error message
 # - Exit when user chooses not to continue
+
+
+def clear_screen(): 
+    # 'nt' is for Windows, 'posix' covers macOS and Linux 
+    os.system('cls' if os.name == 'nt' else 'clear') 
+
+def intro(): 
+    # Call function to clear the terminal screen. 
+    clear_screen() 
+    # Print the program title. 
+    print("BIRDS QUESTIONNAIRE\n") 
+    # Print a welcome message. 
+    print("\nWelcome to birds questionnaire\n\n") 
+    # Print the list of available birds. 
+    print("\nAvailable Birds:\n") 
+    for bird in sorted(birds): 
+        print(f"- {bird.title()}") 
+
 def main():
-    # Call function to clear the terminal screen.
-    os.system('cls||clear')
-    # Print the program title.
-    print("BIRDS QUESTIONNAIRE\n")
-    # Print a welcome message.
-    print("\nWelcome to birds questionnaire\n\n")
-    # Print the list of available birds.
-    print("\nAvailable Birds:\n")
-    for bird in sorted(birds):
-        print(f"- {bird.title()}")
-
-
-    
-    # Start an infinite loop to allow multiple attempts.
+    # Keep running until the user chooses not to play again.
     while True:
-        # Get user input for bird choice, convert to lowercase and strip whitespace.
-        choice = input("\nChoose a bird to read about(type the name): ").strip().lower()
-        # Check if the choice is a valid bird in the dictionary.
-        if choice in birds:
-            # Open the corresponding file, read its content, and store in 'passage'.
-            with open(birds[choice]['file'], 'r') as f:
+        intro()
+
+        # Ask which bird the user wants to learn about.
+        choice = input("\nChoose a bird to read about (type the name): ").strip().lower()
+
+        # If the choice is not in the dictionary, show the available options
+        # and restart the while loop with continue.
+        if choice not in birds:
+            print("\nInvalid choice. Please choose from the shown birds:\n")
+            input("\nPress Enter to try again...")
+            continue
+
+        # Read the passage for the selected bird.
+        try:
+            with open(birds[choice]['file'], 'r', encoding='utf-8') as f:
                 passage = f.read()
-            # Print separators and the passage title.
-            print("\n" + "="*50)
-            print("PASSAGE:", choice.title())
-            print("="*50)
-            # Print the full passage content.
-            print(passage)
-            print("="*50)
-            # Print a message introducing the questions.
-            print("\nNow, answer the following questions based on the passage:\n")
-            # Loop through each question for the chosen bird.
-            for que in birds[choice]['questions']:
-                # Prompt user for answer to the current question, strip and lowercase.
-                ans = input(que['q'] + " ").strip().lower()
-                # Check if the user's answer matches the correct answer (case-insensitive).
-                if ans in que['a']:
-                    #If correct, print success message.
-                    print("Correct!\n")
-                else:
-                    # If wrong, print the correct answer.
-                    print(f"Wrong. The correct answer is: {que['a'][0]}\n")
-            # Ask user if they want to try another bird.
+        except FileNotFoundError:
+            print(f"\nSorry, the passage file '{birds[choice]['file']}' could not be found.")
+            input("Press Enter to return to the bird list...")
+            continue
+
+        # Display the passage.
+        print("\n" + "=" * 50)
+        print("PASSAGE:", choice.title())
+        print("=" * 50)
+        print(passage)
+        print("=" * 50)
+
+        # Ask the questions for the selected bird.
+        print("\nNow, answer the following questions based on the passage:\n")
+
+        for question in birds[choice]['questions']:
+            answer = input(question['q'] + " ").strip().lower()
+
+            # Compare the answer with the accepted answers.
+            if answer in [accepted.lower() for accepted in question['a']]:
+                print("Correct!\n")
+            else:
+                print(f"Wrong. The correct answer is: {question['a'][0]}\n")
+
+        # Ask again until the user enters either y or n.
+        while True:
             again = input("Do you want to try another bird? (y/n): ").strip().lower()
-            # If not 'y', break the loop and end the program.
-            if again != 'y':
-                # Print a thank you message.
-                print("Thank you for playing! Hope you learned something new about birds!")
+
+            if again == 'y':
+                # continue restarts the outer while loop and shows the bird list.
                 break
-        else:
-            # If choice is invalid, print an error message with valid options.
-            print("\nInvalid choice. Please choose from the following birds:\n")
-            print("\nAvailable Birds:\n")
-            for bird in sorted(birds):
-                print(f"- {bird.title()}")
+            elif again == 'n':
+                print("\nThank you for playing! Hope you learned something new about birds!")
+                input("\nPress Enter to exit...")
+                return  # Ends main() and therefore ends the program.
+            else:
+                print("Please enter 'y' for yes or 'n' for no.")
 
-
-
-# If this script is run directly , call the main function to start the program.
-if __name__ == "__main__":
+# If this script is run directly, call the main function to start the program. 
+if __name__ == "__main__": 
     main()
