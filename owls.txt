@@ -18,3 +18,5 @@ Types & Habitat
 
 Threats
     Owls face threats from habitat loss, vehicle collisions, poisons, and persecution due to superstitions.
+
+    

@@ -17,3 +17,5 @@ Types & Habitat
     Species: About 180 species worldwide, from the tiny Downy to the large Pileated woodpecker. 
     Habitat: Live in wooded areas, often using dead or dying trees. 
     Distribution: Found almost globally, common in North America, South America, and Asia. 
+
+    

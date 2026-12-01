@@ -11,3 +11,5 @@ Bird Cranes (Family Gruidae)
 Construction Cranes (Machinery)
     Function: Heavy machinery used in construction to lift and move materials.
     Mechanism: Utilize counterweights for balance and stability, with some, like "Big Carl," being massive structures assembled on-site.
+
+    
